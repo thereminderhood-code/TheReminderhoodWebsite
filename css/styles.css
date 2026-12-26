@@ -439,6 +439,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .app-icon img { width: 42px; height: 42px; }
 .app-icon--ajr { background: #161316; }
+.app-icon--beed { background: linear-gradient(160deg, #e8431e, #8f0f14); }
+.app-icon--beed img { width: 46px; height: 46px; }
 .app-icon--ajr img { width: 76px; height: 76px; border-radius: 20px; }
 .app-card h3, .app-card .h3 { font-size: 1.45rem; }
 .app-card .motto { font-weight: 600; font-size: .92rem; color: var(--text-strong); }
@@ -681,6 +683,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 [data-app] { --app-accent: var(--orange); --app-deep: #3a1606; --app-ink: #0b0806; }
 [data-app="cave-ashari"] { --app-accent: #FF6D29; --app-deep: #453027; --app-ink: #161316; }
 [data-app="ajrhunter"] { --app-accent: #D4A64A; --app-deep: #4a3712; --app-ink: #14110b; }
+[data-app="ayyamul-beed"] { --app-accent: #FF5A36; --app-deep: #5a0a0e; --app-ink: #140404; }
 
 .btn--app { background: var(--app-accent); color: var(--app-ink); box-shadow: 0 10px 30px -12px var(--app-accent); }
 .btn--app:hover { box-shadow: 0 16px 40px -12px var(--app-accent); }
@@ -803,8 +806,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* Demo players */
 .demo-card { display: grid; gap: 14px; align-content: start; padding: 26px; }
 .demo-card h3 { font-size: 1.15rem; }
+.demo-card .chip { width: fit-content; }
 .demo-card p { color: var(--muted); font-size: .93rem; }
 .demo-card audio { width: 100%; }
+.demo-card .poster { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; border-radius: var(--radius-sm); }
 .demo-card--after { border-color: color-mix(in srgb, var(--orange) 45%, transparent); }
 .demo-video { width: 100%; aspect-ratio: 16 / 9; border-radius: var(--radius-sm); background: #000; }
 .media-note { display: none; font-size: .85rem; color: var(--sand); }

@@ -16,7 +16,7 @@
       "permanent": true
     },
     {
-      "source": "/apps/:app(cave-ashari|ajrhunter)/app",
+      "source": "/apps/:app(cave-ashari|ajrhunter|ayyamul-beed)/app",
       "destination": "/apps/:app/app/",
       "permanent": false
     }
@@ -37,6 +37,14 @@
     {
       "source": "/apps/ajrhunter/app/:path+",
       "destination": "https://ajrhunter.vercel.app/:path+"
+    },
+    {
+      "source": "/apps/ayyamul-beed/app/",
+      "destination": "https://ayyamul-beed.vercel.app/"
+    },
+    {
+      "source": "/apps/ayyamul-beed/app/:path+",
+      "destination": "https://ayyamul-beed.vercel.app/:path+"
     }
   ],
   "headers": [
