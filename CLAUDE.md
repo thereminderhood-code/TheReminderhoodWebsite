@@ -74,6 +74,8 @@ The header "Apps" item has a CSS-only dropdown (`.has-sub` → `.sub`, opens on 
   (`/apps/:app/app` never matches `/app/`), so the redirect can't loop
 - Why: one origin (thereminderhood.com) for the website and both apps, so a future ReminderHood account + Pro plan can be shared. Charging money means
   leaving Vercel's Hobby plan (personal/non-commercial only) for Pro
+- `www.thereminderhood.com` redirects (308) to `thereminderhood.com` via a host-matched redirect in `vercel.json`: one origin, so saved work, sign-ins
+  and a future account aren't split between www and non-www (Google sign-in also needs the exact `APP_URL` host)
 - The old `<app>.vercel.app` addresses forward visitors here from inside each app (`moved.js`), offering a one-tap copy of work saved in the browser
 - Never delete the two app projects in Vercel: these rewrites depend on them
 
