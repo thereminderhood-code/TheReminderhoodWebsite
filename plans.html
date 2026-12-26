@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Plans · The ReminderHood</title>
+  <meta name="description" content="Choose a ReminderHood plan: Learners for the Deen in Bits courses, Creators for the Pro features in Cave Ash’ari and AjrHunter, or All access for both.">
+  <link rel="canonical" href="https://thereminderhood.com/plans">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="The ReminderHood">
+  <meta property="og:url" content="https://thereminderhood.com/plans">
+  <meta property="og:title" content="Plans · The ReminderHood">
+  <meta property="og:description" content="Choose a ReminderHood plan: Learners for the Deen in Bits courses, Creators for the Pro features in Cave Ash’ari and AjrHunter, or All access for both.">
+  <meta property="og:image" content="https://thereminderhood.com/assets/og/og-default.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Poppins:wght@400;500;600;700;800&display=swap">
+  <script src="/js/theme.js"></script>
+  <link rel="stylesheet" href="/css/styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://thereminderhood.com/"}, {"@type": "ListItem", "position": 2, "name": "Plans", "item": "https://thereminderhood.com/plans"}]}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- ===== Header (same on every page; set aria-current on the active link) ===== -->
+  <header class="site-header">
+    <div class="wrap">
+      <nav class="nav glass" aria-label="Main">
+        <a class="brand" href="/" aria-label="The ReminderHood home">
+          <img class="logo-on-dark" src="/assets/logo.png" alt="" width="40" height="38"><img class="logo-on-light" src="/assets/logo-light.png" alt="" width="40" height="38">
+          <span class="brand-name">The ReminderHood</span>
+        </a>
+        <ul class="nav-links">
+          <li class="theme-row"><button class="theme-btn theme-btn--row" type="button" aria-label="Switch to light mode" aria-pressed="false"><svg class="i-sun" aria-hidden="true"><use href="/assets/icons.svg?v=20261226#i-sun"/></svg><svg class="i-moon" aria-hidden="true"><use href="/assets/icons.svg?v=20261226#i-moon"/></svg><span class="t-light">Light mode</span><span class="t-dark">Dark mode</span></button></li>
+          <li><a href="/"><svg aria-hidden="true"><use href="/assets/icons.svg?v=20261226#i-home"/></svg>Home</a></li>
+          <li class="has-sub"><a href="/apps"><svg aria-hidden="true"><use href="/assets/icons.svg?v=20261226#i-grid"/></svg>Apps</a>
+            <ul class="sub" aria-label="Apps">
+              <li><a href="/apps/cave-ashari">Cave Ash'ari</a></li>
+              <li><a href="/apps/ajrhunter">AjrHunter</a></li>
+            </ul>
+          </li>
+          <li><a href="/learn"><svg aria-hidden="true"><use href="/assets/icons.svg?v=20261226#i-book"/></svg>Learn</a></li>
+          <li><a href="/plans" aria-current="page"><svg aria-hidden="true"><use href="/assets/icons.svg?v=20261226#i-gem"/></svg>Plans</a></li>
+          <li><a href="/about"><svg aria-hidden="true"><use href="/assets/icons.svg?v=20261226#i-info"/></svg>About</a></li>
+        </ul>
+        <div class="nav-tools">
+          <a class="acct-btn" href="/account" data-acct><svg aria-hidden="true"><use href="/assets/icons.svg?v=20261226#i-user"/></svg><span class="acct-label">Sign in</span></a>
+          <button class="theme-btn" type="button" aria-label="Switch to light mode" aria-pressed="false"><svg class="i-sun" aria-hidden="true"><use href="/assets/icons.svg?v=20261226#i-sun"/></svg><svg class="i-moon" aria-hidden="true"><use href="/assets/icons.svg?v=20261226#i-moon"/></svg></button>
+          <button class="menu-btn" type="button" aria-expanded="false"><svg aria-hidden="true"><use href="/assets/icons.svg?v=20261226#i-menu"/></svg><span class="sr-only">Open menu</span></button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ===== Page hero ===== -->
+    <section class="page-hero">
+      <div class="wrap">
+        <h1>Choose your <span class="accent">plan</span></h1>
+        <p>One ReminderHood account for the website and both apps. Pick what you need: learning, creating, or both.</p>
+      </div>
+    </section>
+
+    <!-- ===== Plans (prices come from /api/plans; the numbers here are the fallback) ===== -->
+    <section class="section section--tight">
+      <div class="wrap">
+        <div class="billing-switch" role="group" aria-label="Billing">
+          <button type="button" data-interval="monthly" aria-pressed="true">Monthly</button>
+          <button type="button" data-interval="yearly" aria-pressed="false">Yearly<small>2 months free</small></button>
+        </div>
+        <div class="plans-grid">
+          <article class="plan-card glass" data-plan="learners">
+            <h3>Learners</h3>
+            <p class="plan-blurb">For learning your deen, one bit at a time.</p>
+            <div class="price"><b data-price>₦1,999</b><span data-per>/ month</span></div>
+            <p class="price-note" data-note></p>
+            <ul><li><svg aria-hidden="true"><use href="/assets/icons.svg?v=20261226#i-check"/></svg><span>The Deen in Bits courses on the Learn page, as each one opens</span></li><li><svg aria-hidden="true"><use href="/assets/icons.svg?v=20261226#i-check"/></svg><span>One account across the website and apps</span></li></ul>
+            <button class="btn btn--ghost" type="button" data-choose="learners">Choose Learners</button>
+          </article>
+          <article class="plan-card glass" data-plan="creators">
+            <h3>Creators</h3>
+            <p class="plan-blurb">For making Qur’an content with our apps.</p>
+            <div class="price"><b data-price>₦2,999</b><span data-per>/ month</span></div>
+            <p class="price-note" data-note></p>
+            <ul><li><svg aria-hidden="true"><use href="/assets/icons.svg?v=20261226#i-check"/></svg><span>Premium ambience in Cave Ash’ari (rain, Sahara wind, birds)</span></li><li><svg aria-hidden="true"><use href="/assets/icons.svg?v=20261226#i-check"/></svg><span>Every Pro feature we add to Cave Ash’ari and AjrHunter</span></li><li><svg aria-hidden="true"><use href="/assets/icons.svg?v=20261226#i-check"/></svg><span>One account across the website and apps</span></li></ul>
+            <button class="btn btn--ghost" type="button" data-choose="creators">Choose Creators</button>
+          </article>
+          <article class="plan-card glass plan-card--featured" data-plan="all">
+            <span class="plan-tag">Best value</span><h3>All access</h3>
+            <p class="plan-blurb">Everything in Learners and Creators.</p>
+            <div class="price"><b data-price>₦4,999</b><span data-per>/ month</span></div>
+            <p class="price-note" data-note></p>
+            <ul><li><svg aria-hidden="true"><use href="/assets/icons.svg?v=20261226#i-check"/></svg><span>The Deen in Bits courses, as each one opens</span></li><li><svg aria-hidden="true"><use href="/assets/icons.svg?v=20261226#i-check"/></svg><span>Premium ambience and every Pro feature in both apps</span></li><li><svg aria-hidden="true"><use href="/assets/icons.svg?v=20261226#i-check"/></svg><span>One account across the website and apps</span></li></ul>
+            <button class="btn btn--primary" type="button" data-choose="all">Choose All access</button>
+          </article>
+        </div>
+        <p class="form-status" data-plans-status role="status"></p>
+        <div class="plans-notes">
+          <p>Payments are handled by Paystack. Your plan renews automatically; you can stop renewal any time from your account and keep what you have paid for until the end of that period.</p>
+          <p>Choosing a different plan starts it today and stops your old plan from renewing.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer (same on every page) ===== -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a class="brand" href="/"><img class="logo-on-dark" src="/assets/logo.png" alt="" width="40" height="38"><img class="logo-on-light" src="/assets/logo-light.png" alt="" width="40" height="38"><span class="brand-name">The ReminderHood</span></a>
+          <p>Teaching Muslims their deen in small, digestible bits. Small bits. Lasting impact.</p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="/learn">Deen in Bits</a></li>
+            <li><a href="/apps">Our Apps</a></li>
+            <li><a href="/about">About &amp; Values</a></li>
+            <li><a href="/plans">Plans</a></li>
+            <li><a href="/account">Your account</a></li>
+          </ul>
+        </div>
+        <div id="follow" data-social-block>
+          <h4>Follow</h4>
+          <div class="socials">
+            <a data-social="youtube" href="#" aria-label="YouTube"><svg aria-hidden="true"><use href="/assets/icons.svg?v=20261226#i-youtube"/></svg></a>
+            <a data-social="instagram" href="#" aria-label="Instagram"><svg aria-hidden="true"><use href="/assets/icons.svg?v=20261226#i-instagram"/></svg></a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> The ReminderHood</span>
+        <span>Learn · Reflect · Apply</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== Phone tab bar ===== -->
+  <nav class="tabbar" aria-label="Quick">
+    <a href="/"><svg aria-hidden="true"><use href="/assets/icons.svg?v=20261226#i-home"/></svg>Home</a>
+    <a href="/apps"><svg aria-hidden="true"><use href="/assets/icons.svg?v=20261226#i-grid"/></svg>Apps</a>
+    <a href="/learn"><svg aria-hidden="true"><use href="/assets/icons.svg?v=20261226#i-book"/></svg>Learn</a>
+    <a href="/about"><svg aria-hidden="true"><use href="/assets/icons.svg?v=20261226#i-info"/></svg>About</a>
+  </nav>
+
+  <script src="/js/main.js" defer></script>
+  <script src="/js/account.js" defer></script>
+</body>
+</html>

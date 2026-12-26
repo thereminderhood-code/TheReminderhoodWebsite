@@ -1,5 +1,8 @@
 {
   "cleanUrls": true,
+  "regions": [
+    "cdg1"
+  ],
   "redirects": [
     {
       "source": "/(.*)",

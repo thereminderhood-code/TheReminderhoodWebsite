@@ -1,4 +1,6 @@
 User-agent: *
+Disallow: /api/
+Disallow: /account
 Allow: /
 
 Sitemap: https://thereminderhood.com/sitemap.xml

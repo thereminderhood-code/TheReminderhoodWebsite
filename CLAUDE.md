@@ -60,12 +60,31 @@ digestible bits ("Deen in Bits"). Pages: Home → Apps hub (`/apps`) with one pa
 | `assets/icons/` | App marks copied from the Cave Ash'ari (`mark.svg`) and AjrHunter (`favicon.svg`) repos |
 | `assets/fonts/hafs.woff2` | KFGQPC Hafs |
 | `assets/favicon-32.png`, `apple-touch-icon.png`, `icon-512.png` | Icons (made from the logo) |
-| `vercel.json` | cleanUrls, the app redirect + rewrites (see "Apps under this domain"), headers |
+| `vercel.json` | cleanUrls, region cdg1, the app redirect + rewrites (see "Apps under this domain"), headers |
+| `plans.html`, `account.html`, `js/account.js`, `api/` | Plans and account (see "Accounts & plans") |
 
-Header, footer and phone tab bar are repeated in each `.html` file (no build step). When you change one, change all six,
+Header, footer and phone tab bar are repeated in each `.html` file (no build step). When you change one, change all eight,
 and set `aria-current="page"` on the current page's link in both the header and the tab bar. On an app page the
 top-level Apps link and tab get `aria-current="true"` (section) and the app's dropdown link gets `aria-current="page"`.
 The header "Apps" item has a CSS-only dropdown (`.has-sub` → `.sub`, opens on hover/focus); in the phone menu it shows as indented sub-links.
+
+## Accounts & plans (one ReminderHood account)
+- The website owns sign-in for itself **and** both apps: `/account` (email + password; Continue with Google once `GOOGLE_CLIENT_ID/SECRET` are set,
+  redirect URI `https://thereminderhood.com/api/google`) and `/plans`. The apps send people to `/account?next=<their path>` and read the session themselves
+- Server: Vercel Node functions in `api/` (Node 22, ESM, `@vercel/blob` 2.8.2, region cdg1). No build step for the pages. Files: `_lib.js` (session cookie `rh_s`
+  Path=/ HMAC with `SESSION_SECRET`, Blob JSON, scrypt, plans/access, Paystack helper, lazy Paystack plan creation), `_plans.js` (**names, access and prices: the
+  one place to change prices**; ₦1,999 / ₦2,999 / ₦4,999 monthly (owner's prices), yearly ×10), `_billing.js` (verify → paid period, switch, stop renewal),
+  `auth.js` (GET me with `plans` + `access {learn, pro}`; POST signup/login/logout), `google.js`, `plans.js` (public prices), `billing.js` (checkout/verify/cancel/card), `paystack.js` (webhook, HMAC-SHA512 of the raw body)
+- Data: the **same private Blob store as AjrHunter** (`users/<emailKey>.json`, `ids/<uid>.json`, AjrHunter's `u/<uid>/`), plus `plans/<uid>.json` and `billing/plans-<test|live>.json` (Paystack plan codes per price)
+- Plans: Learners → `learn` (Deen in Bits courses), Creators → `pro` (Pro features in both apps; today Cave Ash'ari's Premium ambience), All access → both. Monthly/yearly.
+  Access lasts until `paidUntil` + 3 days; stopping renewal keeps the paid time; buying a different plan stops the others renewing
+- Env vars (website project, Production): `SESSION_SECRET` (**same value as AjrHunter's**), `BLOB_READ_WRITE_TOKEN` (connect AjrHunter's Blob store to this project),
+  `PAYSTACK_SECRET_KEY` (`sk_test_…` first, then `sk_live_…`), optional `GOOGLE_CLIENT_ID/SECRET`, `SITE_URL`. Paystack webhook URL: `https://thereminderhood.com/api/paystack`.
+  Without them the pages say so honestly ("Accounts are being set up", "Payments open soon")
+- Charging money needs Vercel Pro (Hobby is non-commercial)
+- `js/account.js` runs `/plans` and `/account`; `main.js` makes one `/api/auth` request per page (`window.RH_ME`) for the header account button and `[data-plan-band]`
+- Test: scratch harness (not in the repo) serves the site + AjrHunter + Cave with an in-memory Blob stub and a mocked Paystack; 50 Playwright checks
+- Not built yet: password reset (needs an email sender), USD pricing, courses themselves
 
 ## Apps under this domain
 - Cave Ash'ari and AjrHunter live in their own repos and Vercel projects but are served here: `vercel.json` redirects `/apps/<app>/app` → `/apps/<app>/app/`
@@ -120,3 +139,4 @@ The AjrHunter page credits **Ahmed Al-Gharib** (أحمد الغريب, https://a
 - **New icons invisible for visitors after deploy:** `/assets/` was cached 7 days, so returning browsers kept the old `icons.svg` and the new sun/moon toggle showed as an empty circle. The sprite URL now carries `?v=` (bump it on every sprite change) and `/assets/` is cached 1 day with must-revalidate.
 - **Light mode looked broken on phones:** `[data-theme="light"] .hero-art { opacity: .9 }` overrode the phone rule that fades the mosque art under the text, so a dark block sat behind the buttons. Any light-mode override of a responsive rule needs its own phone value too; always screenshot light mode at 390 px.
 - **The apps' trailing slash:** relative paths in an app served at `/apps/x/app` resolve against `/apps/x/`, so the app must be opened at `/apps/x/app/`. Hence the redirect, no `trailingSlash: false`, and every Launch link ends in `/`.
+- **The `hidden` attribute lost to `display: grid`:** every account card showed at once. Section 15 now has `[hidden] { display: none !important; }`; check visibility in tests, not just that a selector exists.

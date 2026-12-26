@@ -8,6 +8,7 @@
    13 Apps hub & app pages (nav dropdown, breadcrumb, app accent,
       hero media slot, demo players, FAQ)
    14 Light theme (html[data-theme="light"]; dark is the default)
+   15 Account & plans (header account button, plans page, account page, plan band)
    ========================================================= */
 
 /* ---------- 1. Tokens (from the brand palette in the mock-up) ---------- */
@@ -1017,3 +1018,110 @@ button { font: inherit; color: inherit; cursor: pointer; }
   }
 }
 
+
+/* ---------- 15. Account & plans ---------- */
+/* the hidden attribute must win over the display rules below (cards, fields, Google button) */
+[hidden] { display: none !important; }
+/* Header account button: "Sign in" or the first name; an icon-only circle on phones */
+.acct-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 16px 0 12px;
+  border-radius: 999px;
+  background: var(--glass-2);
+  color: var(--text-hi);
+  font-size: .9rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background .2s;
+}
+.acct-btn:hover { background: rgba(var(--fg-rgb), .14); }
+.acct-btn svg { width: 20px; height: 20px; flex: none; }
+.acct-btn[aria-current] { background: var(--pill-bg); color: var(--pill-fg); }
+.acct-btn .acct-label { max-width: 9em; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 900px) {
+  .acct-btn { width: 44px; padding: 0; justify-content: center; }
+  .acct-btn .acct-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+}
+
+/* Monthly / yearly switch */
+.billing-switch { display: inline-flex; gap: 4px; padding: 5px; border-radius: 999px; border: 1px solid var(--line); background: var(--glass); }
+.billing-switch button {
+  min-height: 44px; padding: 0 20px; border: 0; border-radius: 999px;
+  background: transparent; color: var(--text-strong); font-weight: 600; font-size: .92rem;
+}
+.billing-switch button[aria-pressed="true"] { background: var(--pill-bg); color: var(--pill-fg); }
+.billing-switch small { color: var(--orange); font-weight: 600; margin-left: 6px; }
+.billing-switch button[aria-pressed="true"] small { color: var(--orange); }
+
+/* Plan cards */
+.plans-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-top: 34px; align-items: stretch; }
+.plan-card { display: flex; flex-direction: column; gap: 18px; padding: 32px 28px; position: relative; }
+.plan-card h3 { font-size: 1.5rem; }
+.plan-card .plan-blurb { color: var(--text-soft); }
+.plan-card .price { display: flex; align-items: baseline; gap: 8px; }
+.plan-card .price b { font-size: clamp(2.2rem, 4vw, 2.8rem); letter-spacing: -.03em; color: var(--text-hi); }
+.plan-card .price span { color: var(--muted); }
+.plan-card .price-note { color: var(--muted); font-size: .9rem; min-height: 1.4em; margin-top: -10px; }
+.plan-card ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; flex: 1; align-content: start; }
+.plan-card li { display: flex; gap: 10px; color: var(--text-strong); font-size: .97rem; }
+.plan-card li svg { width: 20px; height: 20px; flex: none; color: var(--orange); margin-top: 2px; }
+.plan-card .btn { width: 100%; }
+.plan-card--featured { border-color: rgba(232, 80, 2, .55); box-shadow: 0 30px 80px -40px rgba(232, 80, 2, .7); }
+.plan-card .plan-tag {
+  position: absolute; top: -13px; left: 28px; padding: 4px 12px; border-radius: 999px;
+  background: linear-gradient(180deg, var(--orange-2), var(--orange)); color: #fff; font-size: .78rem; font-weight: 600;
+}
+.plan-card.is-current { border-color: rgba(var(--fg-rgb), .5); }
+.plans-notes { display: grid; gap: 8px; margin-top: 28px; color: var(--muted); font-size: .95rem; max-width: 760px; }
+.plans-grid + .form-status { margin-top: 18px; }
+.form-status { min-height: 1.4em; font-size: .95rem; color: var(--text-soft); }
+.form-status.is-err { color: #ff7a59; }
+.form-status.is-ok { color: #5fd38d; }
+
+/* Account page */
+.acct-wrap { display: grid; gap: 22px; max-width: 760px; }
+.acct-card { padding: 32px 30px; display: grid; gap: 18px; }
+.acct-card h2 { font-size: clamp(1.5rem, 3vw, 2rem); }
+.acct-tabs { display: inline-flex; gap: 4px; padding: 5px; border-radius: 999px; border: 1px solid var(--line); background: var(--glass); justify-self: start; }
+.acct-tabs button { min-height: 42px; padding: 0 18px; border: 0; border-radius: 999px; background: transparent; color: var(--text-strong); font-weight: 600; }
+.acct-tabs button[aria-selected="true"] { background: var(--pill-bg); color: var(--pill-fg); }
+.field { display: grid; gap: 8px; }
+.field label { font-size: .9rem; color: var(--text-strong); font-weight: 500; }
+.field input {
+  min-height: 50px; padding: 0 18px; border-radius: 14px; border: 1px solid rgba(var(--fg-rgb), .18);
+  background: rgba(var(--fg-rgb), .04); color: var(--text-hi); font: inherit;
+}
+.field input:focus { outline: 2px solid var(--orange); outline-offset: 1px; border-color: transparent; }
+.gbtn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: 100%; }
+.gbtn svg { width: 18px; height: 18px; }
+.or-line { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: .88rem; }
+.or-line::before, .or-line::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.acct-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.acct-plan { display: grid; gap: 6px; padding: 18px 20px; border-radius: 18px; border: 1px solid var(--line); background: rgba(var(--fg-rgb), .03); }
+.acct-plan b { font-size: 1.15rem; color: var(--text-hi); }
+.acct-plan span { color: var(--muted); font-size: .93rem; }
+.acct-plan .acct-row { margin-top: 8px; }
+.access-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.access-list li { display: flex; gap: 10px; align-items: center; color: var(--text-strong); }
+.access-list svg { width: 20px; height: 20px; flex: none; }
+.access-list .yes svg { color: #5fd38d; }
+.access-list .no { color: var(--muted); }
+.access-list .no svg { color: var(--muted); }
+
+/* A small band on the Learn page saying what the plan includes */
+.plan-band { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; justify-content: space-between; padding: 22px 26px; }
+.plan-band p { color: var(--text-soft); max-width: 620px; }
+
+@media (max-width: 900px) {
+  .plans-grid { grid-template-columns: 1fr; max-width: 520px; }
+}
+@media (max-width: 560px) {
+  .acct-card, .plan-card { padding: 26px 20px; }
+  .billing-switch button { padding: 0 14px; }
+}
+[data-theme="light"] .form-status.is-ok { color: #1f8a4c; }
+[data-theme="light"] .form-status.is-err { color: #c0392b; }
+[data-theme="light"] .access-list .yes svg { color: #1f8a4c; }

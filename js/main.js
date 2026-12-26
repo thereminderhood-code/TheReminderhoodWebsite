@@ -14,7 +14,7 @@
 
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
-  const icon = (id) => `<svg aria-hidden="true"><use href="/assets/icons.svg?v=20261117#${id}"/></svg>`;
+  const icon = (id) => `<svg aria-hidden="true"><use href="/assets/icons.svg?v=20261226#${id}"/></svg>`;
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
   /* ---------- Header: compact on scroll + mobile menu ---------- */
@@ -175,6 +175,47 @@
     });
   }
 
+  /* ---------- Account: one request per page, shared by the header button and plan bands ---------- */
+  // /api/auth answers who is signed in, their plans and what those unlock (null when signed out or offline)
+  let mePromise = null;
+  const me = () => mePromise || (mePromise = fetch("/api/auth", { credentials: "same-origin", cache: "no-store" })
+    .then((r) => (r.ok ? r.json() : null)).catch(() => null));
+  window.RH_ME = me;
+
+  function initAccountButton() {
+    const btns = $$("[data-acct]");
+    if (!btns.length) return;
+    if (location.pathname === "/account") btns.forEach((b) => b.setAttribute("aria-current", "page"));
+    me().then((r) => {
+      const u = r && r.user;
+      btns.forEach((b) => {
+        const label = $(".acct-label", b);
+        const first = u ? (u.name || u.email).split(/[\s@]/)[0] : "Sign in";
+        if (label) label.textContent = first;
+        b.setAttribute("aria-label", u ? `Your account (${u.name || u.email})` : "Sign in");
+      });
+    });
+  }
+
+  // <div data-plan-band="learn|pro">: says whether the visitor's plan includes it, with a way to get it
+  function initPlanBands() {
+    const bands = $$("[data-plan-band]");
+    if (!bands.length) return;
+    me().then((r) => {
+      const u = r && r.user;
+      bands.forEach((band) => {
+        const key = band.dataset.planBand, has = !!(u && u.access && u.access[key]);
+        const text = $("[data-plan-text]", band), act = $("[data-plan-action]", band);
+        if (!text || !act) return;
+        if (key === "learn") {
+          text.textContent = has ? "Your plan includes the Deen in Bits courses. They will appear here as each one opens."
+            : "The Deen in Bits courses will open to members of the Learners and All access plans.";
+        }
+        act.hidden = has;
+      });
+    });
+  }
+
   /* ---------- Footer year ---------- */
   function initYear() {
     $$("[data-year]").forEach((el) => { el.textContent = new Date().getFullYear(); });
@@ -189,5 +230,7 @@
     initReveal();
     initMediaFallback();
     initYear();
+    initAccountButton();
+    initPlanBands();
   });
 })();
