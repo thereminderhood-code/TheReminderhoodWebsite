@@ -7,7 +7,7 @@ digestible bits ("Deen in Bits"). Pages: Home → Apps hub (`/apps`) with one pa
 - Repo: thereminderhood-code/TheReminderhoodWebsite (public)
 - Name is always written **The ReminderHood** (capital H). In the hero wordmark "Hood" is ember. Slug: `reminderhood`.
 - Design source: the owner's Canva mock-up "The Reminderhood Website Mock Up" (hero, Apps page, colour palette, logo).
-- Links out to his apps (https://cave-ashari.vercel.app, https://ajrhunter.vercel.app) but shares no code with them.
+- Serves his two apps at **/apps/cave-ashari/app/** and **/apps/ajrhunter/app/** through Vercel rewrites to their own projects (cave-ashari.vercel.app, ajrhunter.vercel.app). It shares no code with them.
 
 ## Tech Stack
 - Framework: none. A static site served as-is: no build step, no bundler
@@ -44,7 +44,7 @@ digestible bits ("Deen in Bits"). Pages: Home → Apps hub (`/apps`) with one pa
 | File | Role |
 |---|---|
 | `index.html` | Home: hero (eyebrow, wordmark, tagline, CTAs, 4 pillars, mosque art), ayah behind the name (Adh-Dhariyat 51:55), 4 learning tracks (link to `learn#<track>`), "A bit for today", app preview, CTA |
-| `apps/index.html` | Apps hub: breadcrumb, intro "Tools built to serve the Qur'an", one card per app (Explore → app page, Launch app → live URL in a new tab), "More useful tools" banner, "How we build" |
+| `apps/index.html` | Apps hub: breadcrumb, intro "Tools built to serve the Qur'an", one card per app (Explore → app page, Launch app → `/apps/<app>/app/`, same tab), "More useful tools" banner, "How we build" |
 | `apps/cave-ashari/index.html`, `apps/ajrhunter/index.html` | App pages (`<body data-app="…">`), sections in order: hero (breadcrumb, mark, name, promise, Launch app + How it works, `[HERO_ASSET]` slot), the problem, how it works (4 steps, `#how`), who it's for, demo (`data-media` players with placeholder files), FAQ (`<details>`), closing CTA |
 | `sitemap.xml`, `robots.txt` | All six URLs on `https://thereminderhood.com`; add new pages to the sitemap |
 | `assets/og/` | Share images: `og-default`, `og-apps`, `og-cave-ashari`, `og-ajrhunter` (.jpg) |
@@ -60,12 +60,22 @@ digestible bits ("Deen in Bits"). Pages: Home → Apps hub (`/apps`) with one pa
 | `assets/icons/` | App marks copied from the Cave Ash'ari (`mark.svg`) and AjrHunter (`favicon.svg`) repos |
 | `assets/fonts/hafs.woff2` | KFGQPC Hafs |
 | `assets/favicon-32.png`, `apple-touch-icon.png`, `icon-512.png` | Icons (made from the logo) |
-| `vercel.json` | cleanUrls + headers |
+| `vercel.json` | cleanUrls, the app redirect + rewrites (see "Apps under this domain"), headers |
 
 Header, footer and phone tab bar are repeated in each `.html` file (no build step). When you change one, change all six,
 and set `aria-current="page"` on the current page's link in both the header and the tab bar. On an app page the
 top-level Apps link and tab get `aria-current="true"` (section) and the app's dropdown link gets `aria-current="page"`.
 The header "Apps" item has a CSS-only dropdown (`.has-sub` → `.sub`, opens on hover/focus); in the phone menu it shows as indented sub-links.
+
+## Apps under this domain
+- Cave Ash'ari and AjrHunter live in their own repos and Vercel projects but are served here: `vercel.json` redirects `/apps/<app>/app` → `/apps/<app>/app/`
+  and rewrites `/apps/<app>/app/` + `/apps/<app>/app/:path+` to `https://<app>.vercel.app/…` (an external rewrite = reverse proxy). Both apps use only relative paths
+- **No `trailingSlash` setting**: `trailingSlash: false` would strip the slash from `/app/` and break the apps' relative paths. Vercel matches sources strictly
+  (`/apps/:app/app` never matches `/app/`), so the redirect can't loop
+- Why: one origin (thereminderhood.com) for the website and both apps, so a future ReminderHood account + Pro plan can be shared. Charging money means
+  leaving Vercel's Hobby plan (personal/non-commercial only) for Pro
+- The old `<app>.vercel.app` addresses forward visitors here from inside each app (`moved.js`), offering a one-tap copy of work saved in the browser
+- Never delete the two app projects in Vercel: these rewrites depend on them
 
 ## Light / dark theme
 - `<html data-theme="dark">` on every page; the toggle (`.theme-btn`, `initTheme` in `main.js`; a round button in the desktop nav bar, and on phones the first row of the menu, `.theme-row`) switches to `light` and saves `rh-theme` in localStorage. `js/theme.js` is the only non-deferred script: it restores the choice in `<head>` so there's no flash. The OS setting is deliberately ignored (the owner wants dark by default)
@@ -88,7 +98,7 @@ The AjrHunter page credits **Ahmed Al-Gharib** (أحمد الغريب, https://a
 - The IMAMAE value texts on the About page are the owner's wording; don't edit them without asking
 - Social links live in `SOCIAL` in `main.js` (YouTube @TheReminderHood, Instagram @thereminderhoods); every "Follow us" / "Stay Updated" button points to `#follow` in the footer
 - Never put the owner's email or any secret in the code
-- Don't mix Cave Ash'ari or AjrHunter code into this repo; link to the live apps
+- Don't mix Cave Ash'ari or AjrHunter code into this repo; they are only routed here (see "Apps under this domain")
 - No decorative short orange lines (the old eyebrow bar and `.bar` above page titles): the owner removed them as "mediocre"; don't add them back
 - Check every page at 1440 px, 390 px and 360 px before pushing (no horizontal scroll, nothing overlapping the hero text)
 - After a bug or detour that took real time to solve, add a short entry to **Lessons learned** below
@@ -107,3 +117,4 @@ The AjrHunter page credits **Ahmed Al-Gharib** (أحمد الغريب, https://a
 - **Sprite symbols silently missing:** `assets/icons.svg` has a `</svg>` inside its top comment, so inserting before the first `</svg>` put new symbols in the comment. Insert before the *last* `</svg>` and check with `grep -c`.
 - **New icons invisible for visitors after deploy:** `/assets/` was cached 7 days, so returning browsers kept the old `icons.svg` and the new sun/moon toggle showed as an empty circle. The sprite URL now carries `?v=` (bump it on every sprite change) and `/assets/` is cached 1 day with must-revalidate.
 - **Light mode looked broken on phones:** `[data-theme="light"] .hero-art { opacity: .9 }` overrode the phone rule that fades the mosque art under the text, so a dark block sat behind the buttons. Any light-mode override of a responsive rule needs its own phone value too; always screenshot light mode at 390 px.
+- **The apps' trailing slash:** relative paths in an app served at `/apps/x/app` resolve against `/apps/x/`, so the app must be opened at `/apps/x/app/`. Hence the redirect, no `trailingSlash: false`, and every Launch link ends in `/`.

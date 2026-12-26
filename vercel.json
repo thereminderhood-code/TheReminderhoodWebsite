@@ -1,6 +1,30 @@
 {
   "cleanUrls": true,
-  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/apps/:app(cave-ashari|ajrhunter)/app",
+      "destination": "/apps/:app/app/",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/apps/cave-ashari/app/",
+      "destination": "https://cave-ashari.vercel.app/"
+    },
+    {
+      "source": "/apps/cave-ashari/app/:path+",
+      "destination": "https://cave-ashari.vercel.app/:path+"
+    },
+    {
+      "source": "/apps/ajrhunter/app/",
+      "destination": "https://ajrhunter.vercel.app/"
+    },
+    {
+      "source": "/apps/ajrhunter/app/:path+",
+      "destination": "https://ajrhunter.vercel.app/:path+"
+    }
+  ],
   "headers": [
     {
       "source": "/assets/(.*)",
