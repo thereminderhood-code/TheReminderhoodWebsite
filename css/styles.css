@@ -1081,6 +1081,19 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .form-status.is-err { color: #ff7a59; }
 .form-status.is-ok { color: #5fd38d; }
 
+/* Each plan carries a colour from the brand kit: Learners = Vivid Azure (calm, learning),
+   Creators = Sand (warm, made by hand), All access = the full orange gradient */
+.plan-card { --plan: var(--orange); --plan-rgb: 232, 80, 2; background: radial-gradient(120% 70% at 0% 0%, rgba(var(--plan-rgb), .16), transparent 60%), var(--glass); border-color: rgba(var(--plan-rgb), .35); }
+.plan-card[data-plan="learners"] { --plan: var(--azure); --plan-rgb: 13, 190, 222; }
+.plan-card[data-plan="creators"] { --plan: var(--sand); --plan-rgb: 217, 195, 171; }
+.plan-card[data-plan="all"] { background: radial-gradient(120% 70% at 0% 0%, rgba(193, 8, 1, .22), transparent 55%), radial-gradient(90% 60% at 100% 100%, rgba(241, 96, 1, .16), transparent 60%), var(--glass); }
+.plan-card h3 { color: var(--plan); }
+.plan-card[data-plan="all"] h3 { display: inline-block; align-self: flex-start; background: var(--gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.plan-card li svg { color: var(--plan); }
+.plan-card .btn--ghost { border-color: rgba(var(--plan-rgb), .6); color: var(--text-hi); }
+.plan-card .btn--ghost:hover { background: rgba(var(--plan-rgb), .14); border-color: var(--plan); }
+.plan-card.is-current { border-color: var(--plan); }
+
 /* Account page */
 .acct-wrap { display: grid; gap: 22px; max-width: 760px; }
 .acct-card { padding: 32px 30px; display: grid; gap: 18px; }
@@ -1122,6 +1135,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .acct-card, .plan-card { padding: 26px 20px; }
   .billing-switch button { padding: 0 14px; }
 }
+[data-theme="light"] .plan-card[data-plan="learners"] { --plan: #0786A0; }
+[data-theme="light"] .plan-card[data-plan="creators"] { --plan: #8A6A44; --plan-rgb: 160, 124, 84; }
 [data-theme="light"] .form-status.is-ok { color: #1f8a4c; }
 [data-theme="light"] .form-status.is-err { color: #c0392b; }
 [data-theme="light"] .access-list .yes svg { color: #1f8a4c; }
