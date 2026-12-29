@@ -16,7 +16,7 @@
       "permanent": true
     },
     {
-      "source": "/apps/:app(cave-ashari|ajrhunter|ayyamul-beed|reciternail)/app",
+      "source": "/apps/:app(cave-ashari|ajrhunter|ayyamul-beed|reciternail|recitify)/app",
       "destination": "/apps/:app/app/",
       "permanent": false
     }
@@ -53,6 +53,14 @@
     {
       "source": "/apps/reciternail/app/:path+",
       "destination": "https://reciternail.vercel.app/:path+"
+    },
+    {
+      "source": "/apps/recitify/app/",
+      "destination": "https://recitify.vercel.app/"
+    },
+    {
+      "source": "/apps/recitify/app/:path+",
+      "destination": "https://recitify.vercel.app/:path+"
     }
   ],
   "headers": [

@@ -1,13 +1,13 @@
 # The ReminderHood - Brand Website
 AbuHammam's website for The ReminderHood, the Islamic education brand that teaches Muslims their deen in small,
 digestible bits ("Deen in Bits"). Pages: Home → Apps hub (`/apps`) with one page per app (`/apps/cave-ashari`,
-`/apps/ajrhunter`, `/apps/ayyamul-beed`, `/apps/reciternail`) → Learn (Deen in Bits library) → About (story + IMAMAE core values). Tagline: **Small bits. Lasting impact.** Motto: **Learn · Reflect · Apply**.
+`/apps/ajrhunter`, `/apps/ayyamul-beed`, `/apps/reciternail`, `/apps/recitify`) → Learn (Deen in Bits library) → About (story + IMAMAE core values). Tagline: **Small bits. Lasting impact.** Motto: **Learn · Reflect · Apply**.
 
 - Live: https://thereminderhood.com (also www.; Vercel project `the-reminderhood/thereminderhoodwebsite`, auto-deploys every push to `main`)
 - Repo: thereminderhood-code/TheReminderhoodWebsite (public)
 - Name is always written **The ReminderHood** (capital H). In the hero wordmark "Hood" is ember. Slug: `reminderhood`.
 - Design source: the owner's Canva mock-up "The Reminderhood Website Mock Up" (hero, Apps page, colour palette, logo).
-- Serves his four apps at **/apps/cave-ashari/app/**, **/apps/ajrhunter/app/**, **/apps/ayyamul-beed/app/** and **/apps/reciternail/app/** through Vercel rewrites to their own projects (cave-ashari.vercel.app, ajrhunter.vercel.app, ayyamul-beed.vercel.app, reciternail.vercel.app). It shares no code with them.
+- Serves his five apps at **/apps/cave-ashari/app/**, **/apps/ajrhunter/app/**, **/apps/ayyamul-beed/app/**, **/apps/reciternail/app/** and **/apps/recitify/app/** through Vercel rewrites to their own projects (cave-ashari.vercel.app, ajrhunter.vercel.app, ayyamul-beed.vercel.app, reciternail.vercel.app, recitify.vercel.app). It shares no code with them.
 
 ## Tech Stack
 - Framework: none. A static site served as-is: no build step, no bundler
@@ -45,10 +45,10 @@ digestible bits ("Deen in Bits"). Pages: Home → Apps hub (`/apps`) with one pa
 |---|---|
 | `index.html` | Home: hero (eyebrow, wordmark, tagline, CTAs, 4 pillars, mosque art), ayah behind the name (Adh-Dhariyat 51:55), 4 learning tracks (link to `learn#<track>`), "A bit for today", app preview, CTA |
 | `apps/index.html` | Apps hub: breadcrumb, intro "Tools built to serve the Qur'an", one card per app (Explore → app page, Launch app → `/apps/<app>/app/`, same tab), "More useful tools" banner, "How we build" |
-| `apps/cave-ashari/index.html`, `apps/ajrhunter/index.html`, `apps/ayyamul-beed/index.html`, `apps/reciternail/index.html` | App pages (`<body data-app="…">`), sections in order: hero (breadcrumb, mark, name, promise, Launch app + How it works, `[HERO_ASSET]` slot), the problem, how it works (4 steps, `#how`), who it's for, demo (`data-media` players with placeholder files), FAQ (`<details>`), closing CTA |
+| `apps/cave-ashari/index.html`, `apps/ajrhunter/index.html`, `apps/ayyamul-beed/index.html`, `apps/reciternail/index.html`, `apps/recitify/index.html` | App pages (`<body data-app="…">`), sections in order: hero (breadcrumb, mark, name, promise, Launch app + How it works, `[HERO_ASSET]` slot), the problem, how it works (4 steps, `#how`), who it's for, demo (`data-media` players with placeholder files), FAQ (`<details>`), closing CTA |
 | `sitemap.xml`, `robots.txt` | All URLs on `https://thereminderhood.com`; add new pages to the sitemap |
-| `assets/og/` | Share images: `og-default`, `og-apps`, `og-cave-ashari`, `og-ajrhunter`, `og-ayyamul-beed`, `og-reciternail` (.jpg) |
-| `assets/apps/<app>/` | Hero image/video and demo media. Only `ayyamul-beed/` and `reciternail/` exist so far; see README "Placeholders" for the others |
+| `assets/og/` | Share images: `og-default`, `og-apps`, `og-cave-ashari`, `og-ajrhunter`, `og-ayyamul-beed`, `og-reciternail`, `og-recitify` (.jpg) |
+| `assets/apps/<app>/` | Hero image/video and demo media. Only `ayyamul-beed/`, `reciternail/` and `recitify/` exist so far; see README "Placeholders" for the others |
 | `learn.html` | Deen in Bits, kept deliberately minimal (the owner's learning-science call): intro → the owner's "Coming soon" GIF (`/assets/learn/deen-in-bits.gif`, 1920×1080, until the curriculum is done) → "Hear the reminder" CTA. The method, levels and bit library were removed on purpose; `bits.js` now only feeds the home page's "A bit for today" |
 | `about.html` | Story, "What we make", IMAMAE core values (text exactly as in the owner's values graphic), CTA |
 | `css/styles.css` | Every style: tokens, base, layout, header, buttons, hero, cards, page-specific, footer, tab bar, motion, responsive |
@@ -63,7 +63,7 @@ digestible bits ("Deen in Bits"). Pages: Home → Apps hub (`/apps`) with one pa
 | `vercel.json` | cleanUrls, region cdg1, the app redirect + rewrites (see "Apps under this domain"), headers |
 | `plans.html`, `account.html`, `js/account.js`, `api/` | Plans and account (see "Accounts & plans") |
 
-Header, footer and phone tab bar are repeated in each `.html` file (no build step). When you change one, change all ten,
+Header, footer and phone tab bar are repeated in each `.html` file (no build step). When you change one, change all eleven,
 and set `aria-current="page"` on the current page's link in both the header and the tab bar. On an app page the
 top-level Apps link and tab get `aria-current="true"` (section) and the app's dropdown link gets `aria-current="page"`.
 The header "Apps" item has a CSS-only dropdown (`.has-sub` → `.sub`, opens on hover/focus); in the phone menu it shows as indented sub-links.
@@ -89,8 +89,8 @@ The header "Apps" item has a CSS-only dropdown (`.has-sub` → `.sub`, opens on 
 - Not built yet: password reset (needs an email sender), USD pricing, courses themselves
 
 ## Apps under this domain
-- Cave Ash'ari, AjrHunter, Ayyamul Beed and Reciternail live in their own repos and Vercel projects but are served here: `vercel.json` redirects `/apps/<app>/app` → `/apps/<app>/app/`
-  and rewrites `/apps/<app>/app/` + `/apps/<app>/app/:path+` to `https://<app>.vercel.app/…` (an external rewrite = reverse proxy). All four use only relative paths
+- Cave Ash'ari, AjrHunter, Ayyamul Beed, Reciternail and Recitify live in their own repos and Vercel projects but are served here: `vercel.json` redirects `/apps/<app>/app` → `/apps/<app>/app/`
+  and rewrites `/apps/<app>/app/` + `/apps/<app>/app/:path+` to `https://<app>.vercel.app/…` (an external rewrite = reverse proxy). All five use only relative paths
 - **No `trailingSlash` setting**: `trailingSlash: false` would strip the slash from `/app/` and break the apps' relative paths. Vercel matches sources strictly
   (`/apps/:app/app` never matches `/app/`), so the redirect can't loop
 - Why: one origin (thereminderhood.com) for the website and both apps, so a future ReminderHood account + Pro plan can be shared. Charging money means
@@ -108,12 +108,13 @@ The header "Apps" item has a CSS-only dropdown (`.has-sub` → `.sub`, opens on 
 
 ## App accents
 Each app's colours are three variables set by `data-app` on `<body>` (app pages) or on a hub card:
-`--app-accent`, `--app-deep`, `--app-ink`. Cave Ash'ari = `#FF6D29` / `#453027` / `#161316`; AjrHunter = gold `#D4A64A` / `#4a3712` / `#14110b`; Ayyamul Beed = vermilion `#FF5A36` / `#5a0a0e` / `#140404`; Reciternail = turquoise `#2FC6D6` / `#0b3a48` / `#041014`.
+`--app-accent`, `--app-deep`, `--app-ink`. Cave Ash'ari = `#FF6D29` / `#453027` / `#161316`; AjrHunter = gold `#D4A64A` / `#4a3712` / `#14110b`; Ayyamul Beed = vermilion `#FF5A36` / `#5a0a0e` / `#140404`; Reciternail = turquoise `#2FC6D6` / `#0b3a48` / `#041014`; Recitify = violet `#A78BFA` / `#2a1463` / `#0b0518`.
 Only the hero (`.app-hero` glow, mark, `.calli` watermark, `h1 .tick`) and `.btn--app` read them; everything else keeps the main site's look.
 App-page copy must describe the apps as they really are: Cave Ash'ari's spaces are Subtle, Majestic, Cathedral, Hammam (+ Dry);
 AjrHunter syncs the surah + ayat the user chooses (it does not detect which verses were recited);
 Ayyamul Beed's website reminders only show while the app is open until its web push is set up (update the FAQ on its page then, and when the phone apps launch).
-Its page images in `assets/apps/ayyamul-beed/` are real exports from the app, and so are Reciternail's in `assets/apps/reciternail/`.
+Its page images in `assets/apps/ayyamul-beed/` are real exports from the app, and so are Reciternail's in `assets/apps/reciternail/` and Recitify's in `assets/apps/recitify/`.
+Recitify never changes the recitation, and the translation is timed by ear (Pin point edit), not automatically. It has no account yet: everything stays on the device.
 The AjrHunter page credits **Ahmed Al-Gharib** (أحمد الغريب, https://am9li9.com/) for the Qur'anic fonts and asks visitors to remember him, AbuHammam Salih Ibn Yahaya, and the rest of The ReminderHood team members and contributors in their du'a (the owner's wording): keep this.
 
 ## Important Rules
@@ -123,7 +124,7 @@ The AjrHunter page credits **Ahmed Al-Gharib** (أحمد الغريب, https://a
 - The IMAMAE value texts on the About page are the owner's wording; don't edit them without asking
 - Social links live in `SOCIAL` in `main.js` (YouTube @TheReminderHood, Instagram @thereminderhoods); every "Follow us" / "Stay Updated" button points to `#follow` in the footer
 - Never put the owner's email or any secret in the code
-- Don't mix Cave Ash'ari, AjrHunter, Ayyamul Beed or Reciternail code into this repo; they are only routed here (see "Apps under this domain")
+- Don't mix Cave Ash'ari, AjrHunter, Ayyamul Beed, Reciternail or Recitify code into this repo; they are only routed here (see "Apps under this domain")
 - No decorative short orange lines (the old eyebrow bar and `.bar` above page titles): the owner removed them as "mediocre"; don't add them back
 - Check every page at 1440 px, 390 px and 360 px before pushing (no horizontal scroll, nothing overlapping the hero text)
 - After a bug or detour that took real time to solve, add a short entry to **Lessons learned** below
