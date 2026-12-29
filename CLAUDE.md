@@ -84,6 +84,8 @@ The header "Apps" item has a CSS-only dropdown (`.has-sub` → `.sub`, opens on 
 - Charging money needs Vercel Pro (Hobby is non-commercial)
 - `js/account.js` runs `/plans` and `/account`; `main.js` makes one `/api/auth` request per page (`window.RH_ME`) for the header account button and `[data-plan-band]`
 - Test: scratch harness (not in the repo) serves the site + AjrHunter + Cave with an in-memory Blob stub and a mocked Paystack; 50 Playwright checks
+- Reciternail reads the same session (its own `api/`, files under `u/<uid>/reciternail/`) and needs the same `SESSION_SECRET` and Blob store on its Vercel project.
+  **When accounts are switched on, update the FAQ on `apps/reciternail/index.html`**: it says thumbnails and photos stay on the device, which is only true when signed out
 - Not built yet: password reset (needs an email sender), USD pricing, courses themselves
 
 ## Apps under this domain
