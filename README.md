@@ -2,7 +2,7 @@
 
 The website of The ReminderHood: Islamic learning, made simple. **Small bits. Lasting impact.**
 
-Pages: Home · Apps (hub + Cave Ash'ari + AjrHunter + Ayyamul Beed pages) · Learn (Deen in Bits) · About (story and IMAMAE core values).
+Pages: Home · Apps (hub + Cave Ash'ari + AjrHunter + Ayyamul Beed + Reciternail pages) · Learn (Deen in Bits) · About (story and IMAMAE core values).
 
 A static site with no build step: HTML for structure, `css/styles.css` for styling, `js/` for behaviour.
 

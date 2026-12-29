@@ -16,7 +16,7 @@
       "permanent": true
     },
     {
-      "source": "/apps/:app(cave-ashari|ajrhunter|ayyamul-beed)/app",
+      "source": "/apps/:app(cave-ashari|ajrhunter|ayyamul-beed|reciternail)/app",
       "destination": "/apps/:app/app/",
       "permanent": false
     }
@@ -45,6 +45,14 @@
     {
       "source": "/apps/ayyamul-beed/app/:path+",
       "destination": "https://ayyamul-beed.vercel.app/:path+"
+    },
+    {
+      "source": "/apps/reciternail/app/",
+      "destination": "https://reciternail.vercel.app/"
+    },
+    {
+      "source": "/apps/reciternail/app/:path+",
+      "destination": "https://reciternail.vercel.app/:path+"
     }
   ],
   "headers": [
