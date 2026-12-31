@@ -1167,8 +1167,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 [data-theme="light"] .gbtn { background: #ffffff; border-color: rgba(0, 0, 0, .16); }
 [data-theme="light"] .gbtn:hover { background: #ffffff; border-color: rgba(0, 0, 0, .38); box-shadow: 0 12px 28px -18px rgba(0, 0, 0, .35); }
-[data-theme="light"] .link-btn { color: #b33f00; }
-[data-theme="light"] .link-btn { text-decoration-color: rgba(179, 63, 0, .45); }
+[data-theme="light"] .link-btn { color: #b33f00; text-decoration-color: rgba(179, 63, 0, .45); }
 [data-theme="light"] .plan-card[data-plan="learners"] { --plan: #0786A0; }
 [data-theme="light"] .plan-card[data-plan="creators"] { --plan: #8A6A44; --plan-rgb: 160, 124, 84; }
 [data-theme="light"] .form-status.is-ok { color: #1f8a4c; }

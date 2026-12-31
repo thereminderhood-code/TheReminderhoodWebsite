@@ -41,24 +41,26 @@ export default async function handler(req, res) {
     if (action === 'logout') return send(res, 200, { ok: true }, { 'set-cookie': clearCookie });
     if (!flags.configured) return send(res, 503, { error: NOT_READY });
 
-    // Forgot password: always the same answer, so it does not reveal which emails have accounts.
+    // Forgot password: always the same answer and the same throttle, so it does not reveal which emails have accounts.
     if (action === 'forgot') {
       if (!okEmail(email)) return send(res, 400, { error: 'Enter a valid email address.' });
       if (!flags.mail) return send(res, 503, { error: 'Password reset is not switched on yet.' });
-      const mail = email.trim().toLowerCase(), existing = await readJson(`users/${emailKey(mail)}.json`);
-      if (!existing) return send(res, 200, { ok: true, message: RESET_SENT });
-      const throttle = `resets/email-${emailKey(mail)}.json`, last = await readJson(throttle);
+      const mail = email.trim().toLowerCase(), throttle = `resets/email-${emailKey(mail)}.json`, last = await readJson(throttle);
       if (last && Date.now() - (last.sentAt || 0) < 60 * 1000) return send(res, 429, { error: 'A reset email was sent a moment ago. Wait a minute, then try again.' });
-      try {
-        if (!existing.hash) { const m = googleMail(); await sendEmail(mail, 'Your ReminderHood account uses Google', m.html, m.text); }
-        else {
-          const token = crypto.randomBytes(32).toString('base64url');
-          await writeJson(`resets/${tokenHash(token)}.json`, { uid: existing.uid, email: mail, exp: Date.now() + RESET_TTL, createdAt: Date.now() });
-          const link = `${SITE}/account?reset=${token}`, m = resetMail(link);
-          await sendEmail(mail, 'Reset your ReminderHood password', m.html, m.text);
-        }
-        await writeJson(throttle, { sentAt: Date.now() });
-      } catch (e) { console.error(e); return send(res, 502, { error: 'We could not send the email just now. Try again in a minute.' }); }
+      const existing = await readJson(`users/${emailKey(mail)}.json`);
+      if (existing) {
+        try {
+          if (!existing.hash) { const m = googleMail(); await sendEmail(mail, 'Your ReminderHood account uses Google', m.html, m.text); }
+          else {
+            const token = crypto.randomBytes(32).toString('base64url');
+            await writeJson(`resets/${tokenHash(token)}.json`, { uid: existing.uid, email: mail, exp: Date.now() + RESET_TTL, createdAt: Date.now() });
+            const link = `${SITE}/account?reset=${token}`, m = resetMail(link);
+            await sendEmail(mail, 'Reset your ReminderHood password', m.html, m.text);
+          }
+        } catch (e) { console.error(e); return send(res, 502, { error: 'We could not send the email just now. Try again in a minute.' }); }
+      }
+      // remembered for unknown addresses too, so the throttle cannot be used to guess who has an account
+      await writeJson(throttle, { sentAt: Date.now() });
       return send(res, 200, { ok: true, message: RESET_SENT });
     }
 
