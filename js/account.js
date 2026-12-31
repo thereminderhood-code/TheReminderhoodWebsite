@@ -83,8 +83,11 @@
     if (!form) return;
     const st = $("[data-acct-status]"), ast = $("[data-auth-status]");
     const signedIn = $("[data-signed-in]"), notReady = $("[data-not-ready]");
+    const resetForm = $("[data-reset]"), rst = $("[data-reset-status]");
+    const forgotBtn = $("[data-forgot]"), forgotRow = $("[data-forgot-row]");
     const next = safeNext(qs.get("next") || "/account");
-    let mode = qs.get("mode") === "signup" ? "signup" : "login";
+    const resetToken = (qs.get("reset") || "").trim();
+    let mode = qs.get("mode") === "signup" ? "signup" : "login", mailOn = false;
 
     const setMode = (m) => {
       mode = m;
@@ -93,11 +96,15 @@
       $("[data-auth-submit]", form).textContent = m === "signup" ? "Create account" : "Sign in";
       $("[data-name-field]", form).hidden = m !== "signup";
       $("#acPass").autocomplete = m === "signup" ? "new-password" : "current-password";
+      forgotRow.hidden = !(mailOn && m === "login");
       status(ast, "");
     };
     $$("[data-mode]", form).forEach((b) => b.addEventListener("click", () => setMode(b.dataset.mode)));
 
-    function show(which) { form.hidden = which !== "auth"; signedIn.hidden = which !== "in"; notReady.hidden = which !== "notready"; }
+    function show(which) {
+      form.hidden = which !== "auth"; signedIn.hidden = which !== "in";
+      notReady.hidden = which !== "notready"; resetForm.hidden = which !== "reset";
+    }
 
     function renderUser(u) {
       show("in");
@@ -152,8 +159,40 @@
       } catch (err) { status(ast, err.message, "err"); }
     });
 
+    // Forgot password: send the reset link to the email typed in the form.
+    forgotBtn.addEventListener("click", async () => {
+      const email = $("#acEmail").value.trim();
+      if (!email) { status(ast, "Type your email above first, then tap Forgot password?.", "err"); $("#acEmail").focus(); return; }
+      if (forgotBtn.disabled) return;
+      forgotBtn.disabled = true; status(ast, "Sending the reset link…");
+      try {
+        const r = await post("/api/auth", { action: "forgot", email });
+        status(ast, r.message || "If an account exists for that email, a reset link is on its way. Check your inbox and spam.", "ok");
+      } catch (err) { status(ast, err.message, "err"); }
+      forgotBtn.disabled = false;
+    });
+
+    // Reset link from the email: save the new password and sign in.
+    resetForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const password = $("#rsPass").value, btn = $("[data-reset-submit]", resetForm);
+      if (password.length < 8) { status(rst, "Use a password of at least 8 characters.", "err"); return; }
+      if (btn.disabled) return;
+      btn.disabled = true; status(rst, "Saving your new password…");
+      try {
+        const r = await post("/api/auth", { action: "reset", token: resetToken, password });
+        $("#rsPass").value = "";
+        history.replaceState(null, "", "/account");
+        renderUser(r.user);
+        status(st, r.message || "Your password is changed. You are signed in.", "ok");
+      } catch (err) { status(rst, err.message, "err"); btn.disabled = false; }
+    });
+    $("[data-reset-back]").addEventListener("click", () => { location.href = "/account"; });
+
     me().then(async (r) => {
       if (!r || !r.configured) { show("notready"); return; }
+      mailOn = !!r.mail;
+      if (resetToken) { show("reset"); $("#rsPass").focus(); return; }
       const g = $("[data-google]");
       if (r.google) { g.hidden = false; $("[data-google-or]").hidden = false; g.href = `/api/google?start=1&next=${encodeURIComponent(next)}`; }
       if (qs.get("auth_error")) status(st, qs.get("auth_error"), "err");

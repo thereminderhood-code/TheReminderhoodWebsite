@@ -23,6 +23,19 @@ export const accountsOn = () => !!(SECRET && process.env.BLOB_READ_WRITE_TOKEN);
 export const googleOn = () => !!(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET);
 export const paymentsOn = () => /^sk_(test|live)_/.test(process.env.PAYSTACK_SECRET_KEY || '');
 export const paymentsMode = () => (process.env.PAYSTACK_SECRET_KEY || '').startsWith('sk_live_') ? 'live' : 'test';
+// Password reset emails go through Resend (https://resend.com). Needs RESEND_API_KEY; RESEND_FROM must be an address on a domain verified in Resend.
+export const mailOn = () => !!process.env.RESEND_API_KEY;
+const MAIL_FROM = () => process.env.RESEND_FROM || 'The ReminderHood <onboarding@resend.dev>';
+export async function sendEmail(to, subject, html, text) {
+  const r = await fetch('https://api.resend.com/emails', {
+    method: 'POST', headers: { authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'content-type': 'application/json' },
+    body: JSON.stringify({ from: MAIL_FROM(), to: [to], subject, html, text })
+  });
+  if (!r.ok) { const j = await r.json().catch(() => ({})); const e = new Error(j.message || `Email ${r.status}`); e.status = r.status; throw e; }
+  return true;
+}
+export const RESET_TTL = 30 * 60 * 1000;   // a reset link works once and expires 30 minutes after it is sent
+export const tokenHash = t => crypto.createHash('sha256').update(String(t)).digest('hex');
 
 export const emailKey = email => crypto.createHash('sha256').update(String(email).trim().toLowerCase()).digest('hex');
 export const okEmail = e => typeof e === 'string' && e.length <= 200 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e.trim());

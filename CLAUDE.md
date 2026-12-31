@@ -74,19 +74,22 @@ The header "Apps" item has a CSS-only dropdown (`.has-sub` → `.sub`, opens on 
 - Server: Vercel Node functions in `api/` (Node 22, ESM, `@vercel/blob` 2.8.2, region cdg1). No build step for the pages. Files: `_lib.js` (session cookie `rh_s`
   Path=/ HMAC with `SESSION_SECRET`, Blob JSON, scrypt, plans/access, Paystack helper, lazy Paystack plan creation), `_plans.js` (**names, access and prices: the
   one place to change prices**; ₦1,999 / ₦2,999 / ₦4,999 monthly (owner's prices), yearly ×10), `_billing.js` (verify → paid period, switch, stop renewal),
-  `auth.js` (GET me with `plans` + `access {learn, pro}`; POST signup/login/logout), `google.js`, `plans.js` (public prices), `billing.js` (checkout/verify/cancel/card), `paystack.js` (webhook, HMAC-SHA512 of the raw body)
+  `  auth.js` (GET me with `plans` + `access {learn, pro}` and flags `configured/google/payments/mail`; POST signup/login/logout/forgot/reset), `google.js`, `plans.js` (public prices), `billing.js` (checkout/verify/cancel/card), `paystack.js` (webhook, HMAC-SHA512 of the raw body)
+- Password reset: `/account` → "Forgot password?" → `POST /api/auth {action:"forgot"}` emails a one-time link `/account?reset=<token>` through Resend (`RESEND_API_KEY`; `RESEND_FROM` optional, must be on a domain verified in Resend).
+  Tokens are stored hashed (`resets/<sha256>.json`), expire in 30 minutes, work once; one email per address per minute. Google-only accounts get an email saying to use Continue with Google. `POST /api/auth {action:"reset"}` sets the password and signs the user in.
+  Apple sign-in is not built (needs an Apple Developer account: Services ID, Team ID, Key ID, key)
 - Data: the **same private Blob store as AjrHunter** (`users/<emailKey>.json`, `ids/<uid>.json`, AjrHunter's `u/<uid>/`), plus `plans/<uid>.json` and `billing/plans-<test|live>.json` (Paystack plan codes per price)
 - Plans: Learners → `learn` (Deen in Bits courses), Creators → `pro` (Pro features in both apps; today Cave Ash'ari's Premium ambience), All access → both. Monthly/yearly.
   Access lasts until `paidUntil` + 3 days; stopping renewal keeps the paid time; buying a different plan stops the others renewing
 - Env vars (website project, Production): `SESSION_SECRET` (**same value as AjrHunter's**), `BLOB_READ_WRITE_TOKEN` (connect AjrHunter's Blob store to this project),
-  `PAYSTACK_SECRET_KEY` (`sk_test_…` first, then `sk_live_…`), optional `GOOGLE_CLIENT_ID/SECRET`, `SITE_URL`. Paystack webhook URL: `https://thereminderhood.com/api/paystack`.
+  `PAYSTACK_SECRET_KEY` (`sk_test_…` first, then `sk_live_…`), optional `GOOGLE_CLIENT_ID/SECRET`, `RESEND_API_KEY` (and `RESEND_FROM`), `SITE_URL`. Paystack webhook URL: `https://thereminderhood.com/api/paystack`.
   Without them the pages say so honestly ("Accounts are being set up", "Payments open soon")
 - Charging money needs Vercel Pro (Hobby is non-commercial)
 - `js/account.js` runs `/plans` and `/account`; `main.js` makes one `/api/auth` request per page (`window.RH_ME`) for the header account button and `[data-plan-band]`
 - Test: scratch harness (not in the repo) serves the site + AjrHunter + Cave with an in-memory Blob stub and a mocked Paystack; 50 Playwright checks
 - Reciternail reads the same session (its own `api/`, files under `u/<uid>/reciternail/`) and needs the same `SESSION_SECRET` and Blob store on its Vercel project.
   **When accounts are switched on, update the FAQ on `apps/reciternail/index.html`**: it says thumbnails and photos stay on the device, which is only true when signed out
-- Not built yet: password reset (needs an email sender), USD pricing, courses themselves
+- Not built yet: Apple sign-in, USD pricing, courses themselves
 
 ## Apps under this domain
 - Cave Ash'ari, AjrHunter, Ayyamul Beed, Reciternail and Recitify live in their own repos and Vercel projects but are served here: `vercel.json` redirects `/apps/<app>/app` → `/apps/<app>/app/`

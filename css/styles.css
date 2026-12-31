@@ -1111,8 +1111,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .acct-wrap { display: grid; gap: 22px; max-width: 760px; }
 .acct-card { padding: 32px 30px; display: grid; gap: 18px; }
 .acct-card h2 { font-size: clamp(1.5rem, 3vw, 2rem); }
-.acct-tabs { display: inline-flex; gap: 4px; padding: 5px; border-radius: 999px; border: 1px solid var(--line); background: var(--glass); justify-self: start; }
-.acct-tabs button { min-height: 42px; padding: 0 18px; border: 0; border-radius: 999px; background: transparent; color: var(--text-strong); font-weight: 600; }
+.acct-tabs { display: inline-grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 5px; border-radius: 999px; border: 1px solid var(--line); background: var(--glass); justify-self: start; width: min(100%, 340px); }
+.acct-tabs button { min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: transparent; color: var(--text-strong); font-weight: 600; white-space: nowrap; transition: background .2s, color .2s; }
+.acct-tabs button:hover { background: rgba(var(--fg-rgb), .08); }
 .acct-tabs button[aria-selected="true"] { background: var(--pill-bg); color: var(--pill-fg); }
 .field { display: grid; gap: 8px; }
 .field label { font-size: .9rem; color: var(--text-strong); font-weight: 500; }
@@ -1121,10 +1122,24 @@ button { font: inherit; color: inherit; cursor: pointer; }
   background: rgba(var(--fg-rgb), .04); color: var(--text-hi); font: inherit;
 }
 .field input:focus { outline: 2px solid var(--orange); outline-offset: 1px; border-color: transparent; }
-.gbtn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: 100%; }
-.gbtn svg { width: 18px; height: 18px; }
+/* the Google button reads as the easy first choice, without breaking the dark / parchment themes */
+.gbtn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 52px;
+  border-color: rgba(var(--fg-rgb), .2); background: rgba(var(--fg-rgb), .07); font-weight: 600;
+  transition: background .2s, border-color .2s, transform .2s, box-shadow .2s; }
+.gbtn:hover { background: rgba(var(--fg-rgb), .13); border-color: rgba(var(--fg-rgb), .45); transform: translateY(-1px); box-shadow: 0 12px 28px -16px rgba(0, 0, 0, .6); }
+.gbtn:active { transform: translateY(0); }
+.gbtn svg { width: 20px; height: 20px; flex: none; }
+.gbtn span { line-height: 1.2; }
 .or-line { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: .88rem; }
 .or-line::before, .or-line::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.acct-help { display: flex; justify-content: flex-end; margin-top: -10px; }
+.acct-note { margin: 0; color: var(--muted); font-size: .92rem; }
+.link-btn { justify-self: start; min-height: 44px; padding: 0 4px; border: 0; background: none; color: var(--orange-2); font: inherit; font-weight: 600; cursor: pointer;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-color: rgba(232, 80, 2, .45); }
+.link-btn:hover { text-decoration-color: currentColor; }
+.link-btn:disabled { opacity: .55; cursor: default; }
+.link-btn:focus-visible, .gbtn:focus-visible, .acct-tabs button:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+.acct-card .btn--primary { min-height: 52px; }
 .acct-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 .acct-plan { display: grid; gap: 6px; padding: 18px 20px; border-radius: 18px; border: 1px solid var(--line); background: rgba(var(--fg-rgb), .03); }
 .acct-plan b { font-size: 1.15rem; color: var(--text-hi); }
@@ -1146,8 +1161,14 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 @media (max-width: 560px) {
   .acct-card, .plan-card { padding: 26px 20px; }
+  .acct-tabs { width: 100%; justify-self: stretch; max-width: 360px; }
+  .acct-tabs button { padding: 0 10px; font-size: .95rem; }
   .billing-switch button { padding: 0 14px; }
 }
+[data-theme="light"] .gbtn { background: #ffffff; border-color: rgba(0, 0, 0, .16); }
+[data-theme="light"] .gbtn:hover { background: #ffffff; border-color: rgba(0, 0, 0, .38); box-shadow: 0 12px 28px -18px rgba(0, 0, 0, .35); }
+[data-theme="light"] .link-btn { color: #b33f00; }
+[data-theme="light"] .link-btn { text-decoration-color: rgba(179, 63, 0, .45); }
 [data-theme="light"] .plan-card[data-plan="learners"] { --plan: #0786A0; }
 [data-theme="light"] .plan-card[data-plan="creators"] { --plan: #8A6A44; --plan-rgb: 160, 124, 84; }
 [data-theme="light"] .form-status.is-ok { color: #1f8a4c; }
