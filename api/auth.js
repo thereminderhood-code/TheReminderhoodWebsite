@@ -1,7 +1,7 @@
 // The ReminderHood account: GET = who is signed in (with plans and access); POST action = signup | login | logout | forgot | reset.
 import crypto from 'node:crypto';
-import { send, sameSitePost, accountsOn, googleOn, paymentsOn, mailOn, okEmail, emailKey, sessionCookie, clearCookie, sessionUid,
-  readJson, writeJson, hashPassword, checkPassword, readUser, newUid, readPlans, publicUser,
+import { send, sameSitePost, accountsOn, googleOn, paymentsOn, mailOn, okEmail, emailKey, sessionCookie, clearCookie, signedIn, hasSession, nowSec,
+  readJson, writeJson, updateJson, countTry, clearTries, hashPassword, checkPassword, readUser, newUid, readPlans, publicUser,
   sendEmail, tokenHash, RESET_TTL, SITE } from './_lib.js';
 
 const NOT_READY = 'Accounts are being set up. Please try again soon.';
@@ -31,9 +31,10 @@ export default async function handler(req, res) {
     const flags = { configured: accountsOn(), google: googleOn(), payments: paymentsOn(), mail: mailOn() };
     if (req.method === 'GET') {
       if (!flags.configured) return send(res, 200, { user: null, ...flags });
-      const uid = sessionUid(req); if (!uid) return send(res, 200, { user: null, ...flags });
-      const u = await readUser(uid); if (!u) return send(res, 200, { user: null, ...flags }, { 'set-cookie': clearCookie });
-      return send(res, 200, { user: publicUser(uid, u, await readPlans(uid)), ...flags });
+      const me = await signedIn(req);
+      // a cookie we no longer accept (deleted account, or signed out by a password reset) is cleared
+      if (!me) return send(res, 200, { user: null, ...flags }, hasSession(req) ? { 'set-cookie': clearCookie } : {});
+      return send(res, 200, { user: publicUser(me.uid, me.u, await readPlans(me.uid)), ...flags });
     }
     if (req.method !== 'POST') return send(res, 405, { error: 'Method not allowed' });
     if (!sameSitePost(req)) return send(res, 403, { error: 'Refused' });
@@ -76,6 +77,8 @@ export default async function handler(req, res) {
       const { salt, hash } = hashPassword(password);
       acct.salt = salt; acct.hash = hash; acct.passwordChangedAt = Date.now();
       await writeJson(key, acct);
+      await updateJson(`ids/${acct.uid}.json`, cur => ({ ...(cur || u), sessionsFrom: nowSec() }));   // signs out every device
+      await clearTries(req, rec.email);   // the owner is back: past wrong guesses no longer count
       rec.used = true; rec.usedAt = Date.now();
       await writeJson(rp, rec);
       return send(res, 200, { user: publicUser(acct.uid, u, await readPlans(acct.uid)), message: 'Your password is changed. You are signed in.' }, { 'set-cookie': sessionCookie(acct.uid) });
@@ -93,8 +96,10 @@ export default async function handler(req, res) {
       return send(res, 200, { user: publicUser(uid, { name: clean, email: mail }, null, { isNew: true }) }, { 'set-cookie': sessionCookie(uid) });
     }
     if (action === 'login') {
+      if (!await countTry(req, mail)) return send(res, 429, { error: 'Too many tries. Wait 15 minutes, or use Forgot password to choose a new one.' });
       if (existing && !existing.hash) return send(res, 401, { error: 'This account uses Continue with Google. Use that button instead.' });
       if (!existing || !checkPassword(password, existing.salt, existing.hash)) return send(res, 401, { error: 'That email and password do not match.' });
+      await clearTries(req, mail);
       const u = (await readUser(existing.uid)) || { email: existing.email };
       return send(res, 200, { user: publicUser(existing.uid, u, await readPlans(existing.uid)) }, { 'set-cookie': sessionCookie(existing.uid) });
     }
