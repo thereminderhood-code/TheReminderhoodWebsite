@@ -1,7 +1,7 @@
 // Continue with Google (OAuth 2.0 authorization code flow). Needs GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET.
 // Redirect URI to register with Google: https://thereminderhood.com/api/google
 import crypto from 'node:crypto';
-import { accountsOn, googleOn, emailKey, sessionCookie, readJson, writeJson, readUser, newUid, safeNext, SITE } from './_lib.js';
+import { accountsOn, googleOn, emailKey, sessionCookie, readJson, writeJson, updateJson, nowSec, newUid, safeNext, SITE } from './_lib.js';
 
 const STATE = 'rh_g';
 const clearState = `${STATE}=; Path=/api/google; HttpOnly; Secure; SameSite=Lax; Max-Age=0`;
@@ -46,7 +46,13 @@ export default async function handler(req, res) {
       await writeJson(key, { uid, email, salt: null, hash: null, google: claims.sub, createdAt: Date.now() });
       await writeJson(`ids/${uid}.json`, { name: String(claims.name || email.split('@')[0]).slice(0, 80), email, google: true, createdAt: Date.now() });
     }
-    const u = await readUser(uid); if (u && !u.google) { u.google = true; await writeJson(`ids/${uid}.json`, u); }
+    // whoever set that password may still be signed in, so their sessions end too
+    // (compared with passwordClearedAt, so if this step ever fails the next Google sign-in finishes it)
+    if (!isNew) await updateJson(`ids/${uid}.json`, u => {
+      if (!u) return undefined;
+      const endOld = rec.passwordClearedAt && (u.sessionsFrom || 0) < Math.floor(rec.passwordClearedAt / 1000);
+      return u.google && !endOld ? undefined : { ...u, google: true, ...(endOld ? { sessionsFrom: nowSec() } : {}) };
+    });
     let next = '/account'; try { next = safeNext(Buffer.from(nextB64 || '', 'base64url').toString()); } catch (e) {}
     if (isNew && next === '/account') next = '/account?welcome=1';
     return go(res, next, [sessionCookie(uid), clearState]);

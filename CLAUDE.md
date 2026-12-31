@@ -78,6 +78,8 @@ The header "Apps" item has a CSS-only dropdown (`.has-sub` → `.sub`, opens on 
 - Password reset: `/account` → "Forgot password?" → `POST /api/auth {action:"forgot"}` emails a one-time link `/account?reset=<token>` through Resend (`RESEND_API_KEY`; `RESEND_FROM` optional, must be on a domain verified in Resend).
   Tokens are stored hashed (`resets/<sha256>.json`), expire in 30 minutes, work once; one email per address per minute. Google-only accounts get an email saying to use Continue with Google. `POST /api/auth {action:"reset"}` sets the password and signs the user in.
   Apple sign-in is not built (needs an Apple Developer account: Services ID, Team ID, Key ID, key)
+- Sessions: a password reset (or Google proving who owns an email) sets `sessionsFrom` in `ids/<uid>.json`; `signedIn()` refuses cookies issued earlier. AjrHunter and Reciternail must make the same check themselves (issued = cookie expiry − 30 days)
+- Sign-in tries are limited per email (`limits/…` in Blob). Change shared files with `updateJson` / `updatePlans` (ETag check + retry), never read-then-`writeJson`: two requests at once would erase each other
 - Data: the **same private Blob store as AjrHunter** (`users/<emailKey>.json`, `ids/<uid>.json`, AjrHunter's `u/<uid>/`), plus `plans/<uid>.json` and `billing/plans-<test|live>.json` (Paystack plan codes per price)
 - Plans: Learners → `learn` (Deen in Bits courses), Creators → `pro` (Pro features in both apps; today Cave Ash'ari's Premium ambience), All access → both. Monthly/yearly.
   Access lasts until `paidUntil` + 3 days; stopping renewal keeps the paid time; buying a different plan stops the others renewing

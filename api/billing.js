@@ -3,7 +3,7 @@
 //   verify   {reference}           -> records the paid plan straight away (the webhook does the same, whichever comes first)
 //   cancel   {tier, interval}      -> stops renewals; the paid time is kept
 //   card     {tier, interval}      -> { url } Paystack's page for changing the card on that plan
-import { send, accountsOn, paymentsOn, sessionUid, sameSitePost, readUser, readPlans, writePlans, publicUser, paystack, planCode, SITE } from './_lib.js';
+import { send, accountsOn, paymentsOn, signedIn, sameSitePost, readPlans, updatePlans, publicUser, paystack, planCode, SITE } from './_lib.js';
 import { subFor, stopOne, switchTo, recordCharge, metaOf } from './_billing.js';
 import { TIERS, PRICES, isTier, isInterval } from './_plans.js';
 
@@ -12,8 +12,8 @@ export default async function handler(req, res) {
     if (req.method !== 'POST') return send(res, 405, { error: 'Method not allowed' });
     if (!sameSitePost(req)) return send(res, 403, { error: 'Refused' });
     if (!accountsOn()) return send(res, 503, { error: 'Accounts are being set up. Please try again soon.' });
-    const uid = sessionUid(req); if (!uid) return send(res, 401, { error: 'Sign in to choose a plan.' });
-    const u = await readUser(uid); if (!u) return send(res, 401, { error: 'Sign in to choose a plan.' });
+    const me = await signedIn(req); if (!me) return send(res, 401, { error: 'Sign in to choose a plan.' });
+    const { uid, u } = me;
     if (!paymentsOn()) return send(res, 503, { error: 'Payments open soon. Your account is ready for when they do.' });
     const { op, tier, interval, reference } = req.body || {};
 
@@ -54,7 +54,8 @@ export default async function handler(req, res) {
         if (!r || r.status !== 'cancelled') return send(res, 409, { error: 'Paystack is still setting up this plan. Try again in a minute.' });
         return send(res, 200, { user: publicUser(uid, u, await readPlans(uid)) });
       }
-      await subFor(s); await writePlans(uid, rec);
+      await subFor(s);
+      await updatePlans(uid, r => { const x = r.subs[`${tier}:${interval}`]; if (x && s.code) { x.code = s.code; x.token = s.token; } });
       if (!s.code) return send(res, 409, { error: 'Paystack is still setting up this plan. Try again in a minute.' });
       const l = await paystack(`/subscription/${encodeURIComponent(s.code)}/manage/link`);
       return send(res, 200, { url: l.link });
