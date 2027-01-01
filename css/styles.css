@@ -445,6 +445,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .app-icon--nail img { width: 56px; height: 56px; }
 .app-icon--fy { background: linear-gradient(160deg, #6d4be0, #1b0b45); }
 .app-icon--fy img { width: 54px; height: 54px; }
+.app-icon--bunyan { background: linear-gradient(160deg, #2a5fb8, #071634); }
+.app-icon--bunyan img { width: 54px; height: 54px; }
 .app-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
 .app-icon--ajr img { width: 76px; height: 76px; border-radius: 20px; }
 .app-card h3, .app-card .h3 { font-size: 1.45rem; }
@@ -691,6 +693,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 [data-app="ayyamul-beed"] { --app-accent: #FF5A36; --app-deep: #5a0a0e; --app-ink: #140404; }
 [data-app="reciternail"] { --app-accent: #2FC6D6; --app-deep: #0b3a48; --app-ink: #041014; }
 [data-app="recitify"] { --app-accent: #A78BFA; --app-deep: #2a1463; --app-ink: #0b0518; }
+[data-app="bunyan"] { --app-accent: #6BA4FF; --app-deep: #0e2c63; --app-ink: #040b1a; }
 
 .btn--app { background: var(--app-accent); color: var(--app-ink); box-shadow: 0 10px 30px -12px var(--app-accent); }
 .btn--app:hover { box-shadow: 0 16px 40px -12px var(--app-accent); }
