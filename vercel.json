@@ -16,7 +16,7 @@
       "permanent": true
     },
     {
-      "source": "/apps/:app(cave-ashari|ajrhunter|ayyamul-beed|reciternail|recitify|bunyan)/app",
+      "source": "/apps/:app(cave-ashari|ajrhunter|ayyamul-beed|reciternail|recitify|bunyan|trackihood)/app",
       "destination": "/apps/:app/app/",
       "permanent": false
     }
@@ -69,6 +69,14 @@
     {
       "source": "/apps/bunyan/app/:path+",
       "destination": "https://bunyan-gamma.vercel.app/:path+"
+    },
+    {
+      "source": "/apps/trackihood/app/",
+      "destination": "https://trackihood.vercel.app/"
+    },
+    {
+      "source": "/apps/trackihood/app/:path+",
+      "destination": "https://trackihood.vercel.app/:path+"
     }
   ],
   "headers": [

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Trackihood · Track your recorded khatm · The ReminderHood</title>
+  <meta name="description" content="Record your khatm ayah by ayah, keep every take and correction in one place, and always know where to continue. For reciters of the Qur'an. Free, in your browser.">
+  <link rel="canonical" href="https://thereminderhood.com/apps/trackihood">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="The ReminderHood">
+  <meta property="og:url" content="https://thereminderhood.com/apps/trackihood">
+  <meta property="og:title" content="Trackihood · Track your recorded khatm · The ReminderHood">
+  <meta property="og:description" content="Record your khatm ayah by ayah, keep every take and correction in one place, and always know where to continue. For reciters of the Qur'an. Free, in your browser.">
+  <meta property="og:image" content="https://thereminderhood.com/assets/og/og-trackihood.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Poppins:wght@400;500;600;700;800&display=swap">
+  <script src="/js/theme.js"></script>
+  <link rel="stylesheet" href="/css/styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://thereminderhood.com/"}, {"@type": "ListItem", "position": 2, "name": "Apps", "item": "https://thereminderhood.com/apps"}, {"@type": "ListItem", "position": 3, "name": "Trackihood", "item": "https://thereminderhood.com/apps/trackihood"}]}</script>
+</head>
+<body data-app="trackihood">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- ===== Header (same on every page; set aria-current on the active link) ===== -->
+  <header class="site-header">
+    <div class="wrap">
+      <nav class="nav glass" aria-label="Main">
+        <a class="brand" href="/" aria-label="The ReminderHood home">
+          <img class="logo-on-dark" src="/assets/logo.png" alt="" width="40" height="38"><img class="logo-on-light" src="/assets/logo-light.png" alt="" width="40" height="38">
+          <span class="brand-name">The ReminderHood</span>
+        </a>
+        <ul class="nav-links">
+          <li class="theme-row"><button class="theme-btn theme-btn--row" type="button" aria-label="Switch to light mode" aria-pressed="false"><svg class="i-sun" aria-hidden="true"><use href="/assets/icons.svg?v=20261226#i-sun"/></svg><svg class="i-moon" aria-hidden="true"><use href="/assets/icons.svg?v=20261226#i-moon"/></svg><span class="t-light">Light mode</span><span class="t-dark">Dark mode</span></button></li>
+          <li><a href="/"><svg aria-hidden="true"><use href="/assets/icons.svg?v=20261226#i-home"/></svg>Home</a></li>
+          <li class="has-sub"><a href="/apps" aria-current="true"><svg aria-hidden="true"><use href="/assets/icons.svg?v=20261226#i-grid"/></svg>Apps</a>
+            <ul class="sub" aria-label="Apps">
+              <li><a href="/apps/cave-ashari">Cave Ash'ari</a></li>
+              <li><a href="/apps/ajrhunter">AjrHunter</a></li>
+              <li><a href="/apps/ayyamul-beed">Ayyamul Beed</a></li>
+              <li><a href="/apps/reciternail">Reciternail</a></li>
+              <li><a href="/apps/recitify">Recitify</a></li>
+              <li><a href="/apps/bunyan">Bunyan</a></li>
+              <li><a href="/apps/trackihood" aria-current="page">Trackihood</a></li>
+            </ul>
+          </li>
+          <li><a href="/learn"><svg aria-hidden="true"><use href="/assets/icons.svg?v=20261226#i-book"/></svg>Learn</a></li>
+          <li><a href="/plans"><svg aria-hidden="true"><use href="/assets/icons.svg?v=20261226#i-gem"/></svg>Plans</a></li>
+          <li><a href="/about"><svg aria-hidden="true"><use href="/assets/icons.svg?v=20261226#i-info"/></svg>About</a></li>
+        </ul>
+        <div class="nav-tools">
+          <a class="acct-btn" href="/account" data-acct><svg aria-hidden="true"><use href="/assets/icons.svg?v=20261226#i-user"/></svg><span class="acct-label">Sign in</span></a>
+          <button class="theme-btn" type="button" aria-label="Switch to light mode" aria-pressed="false"><svg class="i-sun" aria-hidden="true"><use href="/assets/icons.svg?v=20261226#i-sun"/></svg><svg class="i-moon" aria-hidden="true"><use href="/assets/icons.svg?v=20261226#i-moon"/></svg></button>
+          <button class="menu-btn" type="button" aria-expanded="false"><svg aria-hidden="true"><use href="/assets/icons.svg?v=20261226#i-menu"/></svg><span class="sr-only">Open menu</span></button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ===== 1. Hero (app accent lives here and on the buttons only) ===== -->
+    <section class="app-hero">
+      <span class="calli" aria-hidden="true" lang="ar">خَتْمَة</span>
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="/">Home</a></li>
+            <li><a href="/apps">Apps</a></li>
+            <li aria-current="page">Trackihood</li>
+          </ol>
+        </nav>
+        <div class="app-hero-grid">
+          <div class="app-hero-copy">
+            <div class="app-mark"><img src="/assets/icons/trackihood.svg" alt=""></div>
+            <p class="eyebrow">A recorded khatm, tracked</p>
+            <h1>Trackihood</h1>
+            <p class="lead">Record your khatm one ayah at a time. See what is done, what needs another take, and where to continue.</p>
+            <div class="hero-actions">
+              <a class="btn btn--app" href="/apps/trackihood/app/">Launch app<svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=20261226#i-arrow"/></svg></a>
+              <a class="btn btn--ghost" href="#how">How it works<svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=20261226#i-down"/></svg></a>
+            </div>
+          </div>
+          <figure class="app-hero-media reveal">
+            <img class="cover" src="/assets/apps/trackihood/hero.jpg" alt="Three screens from the app: a reciter’s khatm at 1,595 of 6,236 ayat, a teacher’s page for Al-Mulk, and a listener’s player showing Al-Kahf" width="1440" height="900">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 2. The problem it solves ===== -->
+    <section class="section section--tight">
+      <div class="wrap">
+        <div class="reflect reveal">
+          <p class="eyebrow">Why it exists</p>
+          <p>A recorded khatm takes months, sometimes years. Takes end up in different folders, corrections in old voice notes, and it becomes hard to say what is finished.</p>
+          <p>Trackihood keeps the recitation, the correction and the new take together. It counts ayat rather than surahs, so the progress you see is the progress you made.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 3. How it works ===== -->
+    <section class="section section--tight" id="how">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">How it works</p>
+          <h2>Four simple <span class="accent">steps</span></h2>
+          <p>Your review and listening links open on your own device for now. Opening them to others comes with online accounts.</p>
+        </div>
+        <div class="grid grid--4 steps">
+          <div class="step glass reveal"><span class="num">1</span><h3>Add a recitation</h3><p>Upload it or record it, then choose the surah, in full or only some of its ayat.</p></div>
+          <div class="step glass reveal"><span class="num">2</span><h3>Have it corrected</h3><p>A private page with a PIN. Each correction is pinned to its ayah, in writing or by voice.</p></div>
+          <div class="step glass reveal"><span class="num">3</span><h3>Record it again</h3><p>Every take is kept. A corrected one comes back marked “Corrected, please check”.</p></div>
+          <div class="step glass reveal"><span class="num">4</span><h3>Publish</h3><p>Only what you publish reaches your listening page. Comments wait for your approval.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 4. Who it's for ===== -->
+    <section class="section section--tight">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">Who it's for</p>
+          <h2>For those who <span class="accent">recite</span></h2>
+        </div>
+        <div class="grid grid--4">
+          <div class="who glass reveal"><svg aria-hidden="true"><use href="/assets/icons.svg?v=20261226#i-mic"/></svg><h3>Reciters</h3><p>Know how many ayat are left, and where to continue.</p></div>
+          <div class="who glass reveal"><svg aria-hidden="true"><use href="/assets/icons.svg?v=20261226#i-grad"/></svg><h3>Teachers of Qur’an</h3><p>A calm page to listen, with the ayah in front of you.</p></div>
+          <div class="who glass reveal"><svg aria-hidden="true"><use href="/assets/icons.svg?v=20261226#i-users"/></svg><h3>Production teams</h3><p>Follow each surah through audio, video and social.</p></div>
+          <div class="who glass reveal"><svg aria-hidden="true"><use href="/assets/icons.svg?v=20261226#i-headphones"/></svg><h3>Listeners</h3><p>A Qur’an player with a pace from 0.5 to 1.5.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 5. The app ===== -->
+    <section class="section section--tight">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">Inside the app</p>
+          <h2>Three places, one <span class="accent">khatm</span></h2>
+          <p>Shown here with a sample reciter.</p>
+        </div>
+        <div class="grid grid--3">
+          <div class="demo-card glass reveal">
+            <span class="chip">Reciter</span>
+            <img class="poster poster--wide" src="/assets/apps/trackihood/scale.jpg" alt="The Qur’an to scale: every surah drawn as wide as its ayat, with the recorded ones in orange" width="960" height="540" loading="lazy">
+            <h3>The Qur’an to scale</h3>
+            <p>Every surah is as wide as its ayat, so Al-Baqarah and Al-Kawthar never look the same.</p>
+          </div>
+          <div class="demo-card glass reveal">
+            <span class="chip">Teacher</span>
+            <img class="poster poster--wide" src="/assets/apps/trackihood/review.jpg" alt="The teacher’s page for Al-Mulk, showing the ayah being recited above a waveform with three pinned corrections" width="960" height="540" loading="lazy">
+            <h3>The review page</h3>
+            <p>The ayah is shown as it is recited, and the corrections are pinned below it.</p>
+          </div>
+          <div class="demo-card glass reveal">
+            <span class="chip">Listener</span>
+            <img class="poster poster--wide" src="/assets/apps/trackihood/listen.jpg" alt="A listener’s page with four albums, each showing a surah’s calligraphy" width="960" height="540" loading="lazy">
+            <h3>The listening page</h3>
+            <p>Your albums and surahs in their own player, in colours the listener chooses.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 6. FAQ ===== -->
+    <section class="section section--tight">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">FAQ</p>
+          <h2>Questions, <span class="accent">answered</span></h2>
+        </div>
+        <div class="faq">
+          <details class="glass">
+            <summary>Is it free?</summary>
+            <p>Yes, and you do not need an account.</p>
+          </details>
+          <details class="glass">
+            <summary>Can I send a link to my teacher yet?</summary>
+            <p>Not yet. The review and listening links work, but only on the device that holds your recitations. They will open for other people when online accounts are added.</p>
+          </details>
+          <details class="glass">
+            <summary>Where are my recitations kept?</summary>
+            <p>In the browser, on the device you added them on. Keep your original audio files as well, because clearing your browser data removes what is in the app.</p>
+          </details>
+          <details class="glass">
+            <summary>Does it correct my recitation for me?</summary>
+            <p>No. Correction comes from your teacher, not from the app.</p>
+          </details>
+          <details class="glass">
+            <summary>Is my recitation changed in any way?</summary>
+            <p>No. It is stored as you gave it, and recording in the app adds no effects. Changing the pace while listening does not change the voice.</p>
+          </details>
+          <details class="glass">
+            <summary>Do I have to record the whole Qur’an?</summary>
+            <p>No. You can collect only the surahs you choose, and start a khatm when you are ready.</p>
+          </details>
+          <details class="glass">
+            <summary>How does it know which ayah I am reciting?</summary>
+            <p>You mark the ayat once by pressing as each one begins. Until then, the app estimates from the length of the text and says “about”.</p>
+          </details>
+          <details class="glass">
+            <summary>Does it work on a phone?</summary>
+            <p>Yes, in the phone’s browser. The phone apps are not out yet.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 7. Closing call to action ===== -->
+    <section class="section section--tight">
+      <div class="wrap">
+        <div class="cta glass reveal">
+          <div>
+            <h2>Begin with one <span class="accent">surah</span></h2>
+            <p>Add a recitation you already have, and see your khatm take its first step.</p>
+          </div>
+          <div class="actions">
+            <a class="btn btn--app" href="/apps/trackihood/app/">Launch app<svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=20261226#i-arrow"/></svg></a>
+            <a class="btn btn--ghost" href="/apps"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=20261226#i-arrow-left"/></svg>All apps</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer (same on every page) ===== -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a class="brand" href="/"><img class="logo-on-dark" src="/assets/logo.png" alt="" width="40" height="38"><img class="logo-on-light" src="/assets/logo-light.png" alt="" width="40" height="38"><span class="brand-name">The ReminderHood</span></a>
+          <p>Teaching Muslims their deen in small, digestible bits. Small bits. Lasting impact.</p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="/learn">Deen in Bits</a></li>
+            <li><a href="/apps">Our Apps</a></li>
+            <li><a href="/about">About &amp; Values</a></li>
+            <li><a href="/plans">Plans</a></li>
+            <li><a href="/account">Your account</a></li>
+          </ul>
+        </div>
+        <div id="follow" data-social-block>
+          <h4>Follow</h4>
+          <div class="socials">
+            <a data-social="youtube" href="#" aria-label="YouTube"><svg aria-hidden="true"><use href="/assets/icons.svg?v=20261226#i-youtube"/></svg></a>
+            <a data-social="instagram" href="#" aria-label="Instagram"><svg aria-hidden="true"><use href="/assets/icons.svg?v=20261226#i-instagram"/></svg></a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> The ReminderHood</span>
+        <span>Learn · Reflect · Apply</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== Phone tab bar ===== -->
+  <nav class="tabbar" aria-label="Quick">
+    <a href="/"><svg aria-hidden="true"><use href="/assets/icons.svg?v=20261226#i-home"/></svg>Home</a>
+    <a href="/apps" aria-current="true"><svg aria-hidden="true"><use href="/assets/icons.svg?v=20261226#i-grid"/></svg>Apps</a>
+    <a href="/learn"><svg aria-hidden="true"><use href="/assets/icons.svg?v=20261226#i-book"/></svg>Learn</a>
+    <a href="/about"><svg aria-hidden="true"><use href="/assets/icons.svg?v=20261226#i-info"/></svg>About</a>
+  </nav>
+
+  <script src="/js/bits.js" defer></script>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>
