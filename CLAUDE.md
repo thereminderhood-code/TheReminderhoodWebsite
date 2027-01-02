@@ -89,6 +89,9 @@ The header "Apps" item has a CSS-only dropdown (`.has-sub` → `.sub`, opens on 
 - Test: scratch harness (not in the repo) serves the site + AjrHunter + Cave with an in-memory Blob stub and a mocked Paystack; 50 Playwright checks
 - Reciternail reads the same session (its own `api/`, files under `u/<uid>/reciternail/`) and needs the same `SESSION_SECRET` and Blob store on its Vercel project.
   **When accounts are switched on, update the FAQ on `apps/reciternail/index.html`**: it says thumbnails and photos stay on the device, which is only true when signed out
+- **Trackihood needs an account** (reciters and their team; never teachers or listeners). `api/ticket.js` gives the signed-in person a one-hour ticket, signed with a key made from `SESSION_SECRET`;
+  `?key=1` gives the public half. Trackihood's team service on Supabase (repo `trackihood`, `backend/`) checks it. It reads nothing from Blob on purpose: Hobby allows 2,000 writes/listings a month, and passing that
+  closes the store, and every app's sign-in with it. Never put anything that polls or writes often in Blob. Changing `SESSION_SECRET` changes the key by itself
 - Not built yet: Apple sign-in, USD pricing, courses themselves
 
 ## Apps under this domain
@@ -117,7 +120,7 @@ App-page copy must describe the apps as they really are: Cave Ash'ari's spaces a
 AjrHunter syncs the surah + ayat the user chooses (it does not detect which verses were recited);
 Ayyamul Beed's website reminders only show while the app is open until its web push is set up (update the FAQ on its page then, and when the phone apps launch).
 Its page images in `assets/apps/ayyamul-beed/` are real exports from the app, and so are Reciternail's in `assets/apps/reciternail/`, Recitify's in `assets/apps/recitify/` Bunyan's in `assets/apps/bunyan/` and Trackihood's in `assets/apps/trackihood/` (a sample reciter, not a real person's numbers).
-Trackihood keeps everything on the device and **its review and listening links open only there until its online backend exists**: the page says so in three places (under the steps, and two FAQ answers). Update them when that changes. Its pages are reached without `.html`, because `cleanUrls` here strips it, so its own project needs `cleanUrls` too.
+Trackihood keeps everything on the device and **its review and listening links open only there until that part of its backend exists** (accounts, teams and messages are online): the page says so in three places (under the steps, and two FAQ answers). Update them when that changes. Its pages are reached without `.html`, because `cleanUrls` here strips it, so its own project needs `cleanUrls` too.
 Recitify never changes the recitation, and the translation is timed by ear (Pin point edit), not automatically. It has no account yet: everything stays on the device.
 Bunyan has no account either; it needs the camera and microphone, so never add a `Permissions-Policy` header here that blocks them.
 The AjrHunter page credits **Ahmed Al-Gharib** (أحمد الغريب, https://am9li9.com/) for the Qur'anic fonts and asks visitors to remember him, AbuHammam Salih Ibn Yahaya, and the rest of The ReminderHood team members and contributors in their du'a (the owner's wording): keep this.
